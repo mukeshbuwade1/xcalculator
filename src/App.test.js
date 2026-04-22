@@ -1,8 +1,14 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import App from './App';
 
-test('renders learn react link', () => {
+test('renders calculator and computes expressions', () => {
   render(<App />);
-  const linkElement = screen.getByText(/learn react/i);
-  expect(linkElement).toBeInTheDocument();
+
+  fireEvent.click(screen.getByRole('button', { name: '7' }));
+  fireEvent.click(screen.getByRole('button', { name: '+' }));
+  fireEvent.click(screen.getByRole('button', { name: '3' }));
+  fireEvent.click(screen.getByRole('button', { name: '=' }));
+
+  expect(screen.getByDisplayValue('7+3')).toBeInTheDocument();
+  expect(screen.getByText('10')).toBeInTheDocument();
 });
